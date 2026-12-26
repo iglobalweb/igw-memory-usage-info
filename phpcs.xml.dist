@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<ruleset name="IGW Memory Usage Info">
+	<description>Coding standards for the IGW Memory &amp; Under Construction plugin.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- PHP version support matches "Requires PHP" in readme.txt -->
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Minimum WordPress version matches "Requires at least" in readme.txt -->
+	<config name="minimum_wp_version" value="6.2"/>
+
+	<rule ref="WordPress">
+		<!-- The main file is named after the plugin, not the class. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="igw-memory-usage-info"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

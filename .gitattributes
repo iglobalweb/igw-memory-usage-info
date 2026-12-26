@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+# Files excluded from `git archive` and the release zip
+/.github            export-ignore
+/bin                export-ignore
+/.editorconfig      export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/.distignore        export-ignore
+/.wp-env.json       export-ignore
+/composer.json      export-ignore
+/composer.lock      export-ignore
+/phpcs.xml.dist     export-ignore
+/README.md          export-ignore
+/CONTRIBUTING.md    export-ignore
+/CHANGELOG.md       export-ignore

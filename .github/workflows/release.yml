@@ -1,0 +1,27 @@
+name: Release
+
+# Push a tag like v2.5 (matching the plugin Version header) to publish a
+# GitHub Release with an installable plugin zip attached.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches plugin version
+        run: |
+          v=$(grep -m1 -E '^\s*\*\s*Version:' igw-memory.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != plugin version v$v"; exit 1; }
+      - name: Build zip
+        run: bash bin/build-zip.sh
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
