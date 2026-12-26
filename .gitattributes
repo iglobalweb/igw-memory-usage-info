@@ -1,16 +1,34 @@
 * text=auto eol=lf
 
-# Files excluded from `git archive` and the release zip
-/.github            export-ignore
-/bin                export-ignore
-/.editorconfig      export-ignore
-/.gitattributes     export-ignore
-/.gitignore         export-ignore
-/.distignore        export-ignore
-/.wp-env.json       export-ignore
-/composer.json      export-ignore
-/composer.lock      export-ignore
-/phpcs.xml.dist     export-ignore
-/README.md          export-ignore
-/CONTRIBUTING.md    export-ignore
-/CHANGELOG.md       export-ignore
+# Binary assets
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.mo  binary
+*.zip binary
+
+# Everything below is development-only. export-ignore keeps it out of:
+#   - GitHub's "Download ZIP" / source archives
+#   - the release zip built by bin/build-zip.sh (uses git archive)
+# When you add a new dev-only file or folder, list it here too.
+# bin/verify-zip.sh (run in CI) fails if a dev file slips into the zip.
+/.github                export-ignore
+/bin                    export-ignore
+/tests                  export-ignore
+/node_modules           export-ignore
+/.editorconfig          export-ignore
+/.gitattributes         export-ignore
+/.gitignore             export-ignore
+/.wp-env.json           export-ignore
+/.wp-env.override.json  export-ignore
+/composer.json          export-ignore
+/composer.lock          export-ignore
+/package.json           export-ignore
+/package-lock.json      export-ignore
+/phpcs.xml.dist         export-ignore
+/phpunit.xml.dist       export-ignore
+/README.md              export-ignore
+/CONTRIBUTING.md        export-ignore
+/CHANGELOG.md           export-ignore

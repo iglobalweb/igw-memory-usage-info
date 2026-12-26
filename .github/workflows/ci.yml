@@ -55,3 +55,21 @@ jobs:
           s=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:\s*//' | tr -d '[:space:]')
           echo "Plugin header: $v / readme Stable tag: $s"
           test "$v" = "$s"
+
+  package:
+    name: Plugin zip contains only install files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify zip
+        run: bash bin/build-zip.sh
+      - name: Unpack for artifact upload
+        # Artifacts are zipped by GitHub on download, so upload the unpacked
+        # folder: the downloaded artifact is then a normal plugin zip with
+        # igw-memory-usage-info/ at its root, ready for Plugins > Add New > Upload.
+        run: mkdir -p build && unzip -q dist/*.zip -d build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: igw-memory-usage-info
+          path: build/
+          retention-days: 14

@@ -14,6 +14,7 @@ The WordPress.org-style plugin readme is [`readme.txt`](readme.txt).
 | `license.txt` | GPLv3 license |
 | `.github/workflows/` | CI (lint, coding standards, version check) and release automation |
 | `bin/build-zip.sh` | Builds the installable zip into `dist/` |
+| `bin/verify-zip.sh` | Fails if a zip contains anything other than WordPress install files |
 
 ## Local development
 
@@ -51,7 +52,18 @@ npx @wordpress/env start
 git tag v2.5 && git push origin v2.5
 ```
 
-The **Release** workflow builds `igw-memory-usage-info-<version>.zip` and attaches it to a GitHub Release. To build the zip locally run `composer build`.
+The **Release** workflow builds `igw-memory-usage-info-<version>.zip` and attaches it to a GitHub Release. To build the zip locally run `composer build` (it packs the last commit, not uncommitted changes).
+
+## What goes into the zip
+
+Only the WordPress install files: `igw-memory.php`, `igw-memory.css`, `index.php`, `readme.txt`, `license.txt` (plus any future plugin PHP/CSS/JS/images/languages).
+
+Development files are kept out by `export-ignore` rules in [`.gitattributes`](.gitattributes). This one list controls GitHub's **Download ZIP**, the release zip, and the CI build artifact. **When you add a new dev-only file or folder, add it to `.gitattributes`.** The `package` CI job runs `bin/verify-zip.sh` on every pull request and fails if anything else slips in.
+
+Which zip to install:
+
+- **Release asset** (`igw-memory-usage-info-<version>.zip` on the Releases page) or the **CI artifact**: recommended. They unpack to `wp-content/plugins/igw-memory-usage-info/`.
+- **GitHub "Code > Download ZIP"**: same files, but GitHub names the folder `igw-memory-usage-info-main`. WordPress will run it, but it is a different folder from the release install, so updating one with the other gives you two copies of the plugin.
 
 ## License
 

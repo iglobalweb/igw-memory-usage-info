@@ -18,8 +18,8 @@ jobs:
         run: |
           v=$(grep -m1 -E '^\s*\*\s*Version:' igw-memory.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
           test "v$v" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} != plugin version v$v"; exit 1; }
-      - name: Build zip
-        run: bash bin/build-zip.sh
+      - name: Build and verify zip
+        run: bash bin/build-zip.sh "${GITHUB_REF_NAME}"
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
