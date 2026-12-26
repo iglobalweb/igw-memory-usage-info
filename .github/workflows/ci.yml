@@ -37,7 +37,7 @@ jobs:
           php-version: '8.2'
           coverage: none
           tools: composer, cs2pr
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - name: Run PHPCS
         # Report-only until the existing code is brought up to WPCS.
         # Remove continue-on-error to make this check blocking.
