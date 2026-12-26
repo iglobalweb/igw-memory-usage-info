@@ -18,7 +18,7 @@ jobs:
       matrix:
         php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -31,13 +31,13 @@ jobs:
     name: WordPress Coding Standards
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           coverage: none
           tools: composer, cs2pr
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - name: Run PHPCS
         # Report-only until the existing code is brought up to WPCS.
         # Remove continue-on-error to make this check blocking.
@@ -48,7 +48,7 @@ jobs:
     name: Version consistency
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Plugin header Version matches readme.txt Stable tag
         run: |
           v=$(grep -m1 -E '^\s*\*\s*Version:' igw-memory.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')

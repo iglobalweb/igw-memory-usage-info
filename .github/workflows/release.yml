@@ -13,7 +13,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Tag matches plugin version
         run: |
           v=$(grep -m1 -E '^\s*\*\s*Version:' igw-memory.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
