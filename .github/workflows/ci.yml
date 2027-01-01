@@ -68,7 +68,7 @@ jobs:
         # folder: the downloaded artifact is then a normal plugin zip with
         # igw-memory-usage-info/ at its root, ready for Plugins > Add New > Upload.
         run: mkdir -p build && unzip -q dist/*.zip -d build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: igw-memory-usage-info
           path: build/
